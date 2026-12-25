@@ -17,14 +17,18 @@ public class NumberGuessingGame {
         Random random = new Random();
         do {
             int answer = target(random);
-            int remaining = 10;
+            int limit = args.length > 0 && args[0].equals("hard") ? 7 : 10;
+            int remaining = limit;
             while (remaining > 0) {
                 System.out.println("Guess 1 to 100 (" + remaining + " attempts left)");
                 if (!input.hasNextLine()) return;
                 try {
                     String result = hint(Integer.parseInt(input.nextLine().trim()), answer);
                     System.out.println(result);
-                    if (result.equals("Correct")) break;
+                    if (result.equals("Correct")) {
+                        System.out.println("Score: " + remaining * 10);
+                        break;
+                    }
                     if (--remaining == 0) System.out.println("Answer: " + answer);
                 } catch (IllegalArgumentException invalid) {
                     System.out.println("Enter a whole number from 1 to 100.");

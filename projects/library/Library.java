@@ -22,6 +22,11 @@ public class Library {
         return catalog.stream().filter(title -> !issued.contains(title)).toList();
     }
 
+    public List<String> search(String text) {
+        return available().stream().filter(t -> t.toLowerCase(java.util.Locale.ROOT)
+                .contains(text.strip().toLowerCase(java.util.Locale.ROOT))).toList();
+    }
+
     public static void main(String[] args) {
         Library shelf = new Library();
         shelf.add("Algorithms");

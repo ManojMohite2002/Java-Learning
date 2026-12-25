@@ -16,4 +16,4 @@ The original array left null slots after a loan. Two sets now track catalog memb
 
 Try issuing the same book twice. The second call should return false.
 
-[Source](Library.java) · [Tests](../../tests/ProjectChecks.java) · [Original private project](https://github.com/ManojMohite2002/LibraryMnagementSystem)
+[Source](Library.java) · [Tests](../../tests/ProjectChecks.java)

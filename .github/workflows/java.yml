@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   examples:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -13,3 +13,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: java scripts/Check.java
+
+      - run: mvn -B -ntp -f junit/pom.xml test
+      - name: Smoke test reservation and exam
+        run: |
+          printf 'reserve A1\nreserve A1\ncancel A1\nquit\n' | java projects/reservations/ReservationDesk.java | grep Taken
+          printf '32\n14\n0\n' | java projects/examination/Exam.java | grep '3 / 3'

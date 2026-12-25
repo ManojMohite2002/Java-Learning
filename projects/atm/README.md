@@ -16,4 +16,4 @@ This classroom simulation uses whole cents and rejects negative withdrawals, ove
 
 Try `withdraw -1` and confirm the history stays unchanged.
 
-[Source](Atm.java) · [Tests](../../tests/ProjectChecks.java) · [Original private project](https://github.com/ManojMohite2002/ATM-Interface)
+[Source](Atm.java) · [Tests](../../tests/ProjectChecks.java)

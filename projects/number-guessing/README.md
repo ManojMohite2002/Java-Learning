@@ -16,4 +16,6 @@ The original generator could pick zero and never picked 100. Adding one to the r
 
 Try a binary search. Seven guesses are enough because 2⁷ exceeds 100.
 
-[Source](NumberGuessingGame.java) · [Tests](../../tests/ProjectChecks.java) · [Original private project](https://github.com/ManojMohite2002/Number-Guessing-Game-in-JAVA)
+[Source](NumberGuessingGame.java) · [Tests](../../tests/ProjectChecks.java)
+
+Append `hard` to the run command for seven attempts. Each remaining attempt including the winning turn earns ten points.
